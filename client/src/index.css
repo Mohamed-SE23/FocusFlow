@@ -1,0 +1,217 @@
+/* ────────────────────────────────────────────
+   FocusFlow — Global Styles
+   Design System: "The Luminous Sanctuary"
+   ──────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ─────────────────────────── */
+:root {
+  /* Surface hierarchy */
+  --color-surface:              #0c0f0f;
+  --color-surface-dim:          #0c0f0f;
+  --color-surface-low:          #111414;
+  --color-surface-container:    #171a1a;
+  --color-surface-high:         #1c2020;
+  --color-surface-highest:      #222727;
+  --color-surface-bright:       #282d2d;
+  --color-surface-variant:      #222727;
+  --color-surface-tint:         #c2fffd;
+
+  /* Primary — Neon Cyan */
+  --color-primary:              #c2fffd;
+  --color-primary-container:    #00fffc;
+  --color-primary-dim:          #00e6e3;
+  --color-primary-fixed:        #00f6f3;
+  --color-primary-fixed-dim:    #00e6e3;
+  --color-on-primary:           #006765;
+  --color-on-primary-container: #005e5c;
+
+  /* Secondary — Bright Teal */
+  --color-secondary:            #18edfd;
+  --color-secondary-container:  #006970;
+  --color-secondary-dim:        #00deed;
+  --color-on-secondary:         #00535a;
+
+  /* Tertiary — Blue */
+  --color-tertiary:             #4cb6ff;
+  --color-tertiary-container:   #2ca9f5;
+  --color-tertiary-dim:         #27a6f2;
+
+  /* On-surface */
+  --color-on-surface:           #edeeed;
+  --color-on-surface-variant:   #a9abab;
+
+  /* Outlines */
+  --color-outline:              #737676;
+  --color-outline-variant:      #464848;
+
+  /* Errors */
+  --color-error:                #ff716c;
+  --color-error-dim:            #d7383b;
+  --color-error-container:      #9f0519;
+  --color-on-error:             #490006;
+  --color-on-error-container:   #ffa8a3;
+
+  /* Background alias */
+  --color-background:           var(--color-surface);
+}
+
+/* ── Base Styles ───────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: 'Inter', ui-sans-serif, system-ui;
+    font-size: 1rem;
+    line-height: 1.6;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-on-surface);
+  }
+
+  /* Remove default focus outline, set custom glow */
+  :focus-visible {
+    outline: 1.5px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--color-surface); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-outline-variant);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-outline);
+  }
+}
+
+/* ── Utilities ─────────────────────────────── */
+@layer utilities {
+  /* Glassmorphism base */
+  .glass {
+    background: rgba(34, 39, 39, 0.60);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glass-heavy {
+    background: rgba(34, 39, 39, 0.75);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+  }
+
+  /* Primary CTA gradient */
+  .gradient-primary {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-container));
+  }
+
+  /* Neon glow on text */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(0, 255, 252, 0.4);
+  }
+
+  /* Ghost border (accessibility, barely visible) */
+  .border-ghost {
+    border: 1px solid rgba(70, 72, 72, 0.15);
+  }
+
+  /* Session timer display */
+  .timer-display {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 800;
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+}
+
+/* ── Component Styles ──────────────────────── */
+/* NOTE: Raw CSS used here because Tailwind v3 @apply cannot use opacity modifiers
+   (e.g. /30) with CSS-variable-backed custom colors. */
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-container));
+  color: var(--color-on-primary);
+  font-family: 'Plus Jakarta Sans', ui-sans-serif;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  transition: all 300ms cubic-bezier(0.2, 0, 0, 1);
+  cursor: pointer;
+  user-select: none;
+  border: none;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 40px rgba(0, 255, 252, 0.08);
+  transform: scale(1.02);
+}
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-on-surface);
+  font-family: 'Plus Jakarta Sans', ui-sans-serif;
+  font-weight: 500;
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  border: 1px solid rgba(70, 72, 72, 0.30);
+  transition: all 300ms cubic-bezier(0.2, 0, 0, 1);
+  cursor: pointer;
+  user-select: none;
+}
+.btn-ghost:hover {
+  background: var(--color-surface-high);
+  border-color: var(--color-outline-variant);
+}
+.btn-ghost:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.card {
+  background: rgba(34, 39, 39, 0.60);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.input-base {
+  width: 100%;
+  background: var(--color-surface-low);
+  border: 1px solid rgba(70, 72, 72, 0.15);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: var(--color-on-surface);
+  transition: all 200ms cubic-bezier(0.2, 0, 0, 1);
+  font-size: 1rem;
+  outline: none;
+}
+.input-base::placeholder { color: var(--color-on-surface-variant); }
+.input-base:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 40px rgba(0, 255, 252, 0.08);
+}
